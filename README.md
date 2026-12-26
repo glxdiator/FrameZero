@@ -1,23 +1,29 @@
 # Frame Zero
 
-A 2D browser-based platformer where **time freezes when you stand still**—plan your moves, then execute. Navigate levels, collect coins, and reach the extraction zone. Built with vanilla JavaScript and HTML5 Canvas.
+A 2D browser platformer where **time only moves when you do**. Stop, and every bullet and enemy freezes until your next step. Built with vanilla JavaScript and HTML5 Canvas, no libraries.
+
+### [▶ Play it in your browser](https://glxdiator.github.io/FrameZero/)
+
+You need a keyboard, so play it on a computer.
+
+![Frame Zero gameplay: the world turns grey and freezes whenever the player stops](docs/gameplay.gif)
 
 ---
 
 ## Overview
 
-**Frame Zero** is a single-page action game built around a central mechanic: **time only advances while you move**. Stand still to pause the action and plan your route - enemies, bullets, and hazards freeze until you act. Progress through tile-based levels by collecting all coins and reaching the green extraction zone while avoiding obstacles and hostile fire. A skin shop lets you spend earned coins on new looks.
+**Frame Zero** is a single-page action game built around a central mechanic: **time only advances while you move**. Stand still to pause the action and plan your route - enemies, bullets, and hazards freeze until you act. Reach the green extraction zone to finish each level while dodging turrets and a chaser that hunts you down. Coins collected on the way buy new skins in the shop.
 
 ---
 
 ## Features
 
 - **Time freeze** — Time stops when you don’t move. Plan each step, then move to let the world run again. The core twist that defines the gameplay.
-- **Multiple levels** — Tile-based level design with increasing difficulty
-- **Mission objective** — Collect all coins, then reach the green zone to complete each level
+- **Three tile-based levels** — Defined as text maps in `config.js`, so new ones are easy to add
+- **Two enemy types** — Turrets that fire in a fixed direction and chasers that follow the player
 - **Skin shop** — Spend in-game coins to unlock additional player skins
-- **Audio** — In-game sound effects and music with a mute toggle
-- **Game modes** — Configurable difficulty (e.g. Normal mode)
+- **Audio** — Sound effects with a mute toggle
+- **Two modes** — Normal, and Hardcore with faster enemies and bullets
 - **Particle effects** — Visual feedback for impacts and actions
 - **Responsive HUD** — Coin counter, mission brief, and post-game stats (time, coins collected)
 
@@ -56,7 +62,9 @@ Open `index.html` in your browser. Some features may be limited when not served 
 |----------|-------------------------|
 | Move     | **WASD** or **Arrow keys** |
 | Jump     | **Space** or **Up arrow**  |
-| Restart  | **R** (after game over)    |
+| Next level | **Enter** (after finishing a level) |
+| Restart  | **R**    |
+| Menu     | **M**    |
 
 ---
 
@@ -84,7 +92,7 @@ FrameZero/
 │   ├── bg/             # Level backgrounds
 │   ├── logo/           # Title and branding
 │   └── coin.png
-└── sounds/             # Sound effects and music
+└── sounds/             # Sound effects
 ```
 
 ---
@@ -92,8 +100,8 @@ FrameZero/
 ## Technical Notes
 
 - **Rendering:** HTML5 Canvas (800×440 game viewport)
-- **Stack:** Vanilla JavaScript (ES5-style modules via IIFEs), no build step required
-- **State:** Centralized in `FZ.State`; level data and shop items defined in `config.js`
+- **Stack:** Vanilla JavaScript classes, wrapped in IIFEs under one `FZ` namespace; no build step
+- **State:** Held in one shared `FZ.GameState` instance; level data and shop items are defined in `config.js`
 
 ---
 
